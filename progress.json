@@ -1,14 +1,14 @@
 {
-  "updated": "2026-11-30T21:15:08-06:00",
-  "updatedLabel": "Mon, Nov 30, 2026, 9:15 PM CT",
+  "updated": "2026-12-02T05:21:44-06:00",
+  "updatedLabel": "Wed, Dec 2, 2026, 5:21 AM CT",
   "total": 76,
   "counts": {
-    "Not Started": 3,
-    "In Progress": 10,
-    "Passed to a contributor": 5,
-    "Ready for Review": 17,
+    "Not Started": 2,
+    "In Progress": 11,
+    "Passed to a contributor": 3,
+    "Ready for Review": 20,
     "Applying Reviewer Feedback": 0,
     "Finalized": 0,
-    "No status yet": 41
+    "No status yet": 40
   }
 }
