@@ -1,0 +1,230 @@
+{
+  "updated": "2026-12-04",
+  "updatedLabel": "Fri, Dec 4, 2026",
+  "source": "Phase S - Expert Reviewers by Component (HB)",
+  "showNames": true,
+  "dates": {
+    "sent": "2026-12-07",
+    "reviewsDue": "2027-01-04",
+    "sorted": "2027-01-06",
+    "revisionsDue": "2027-01-11"
+  },
+  "components": [
+    {
+      "key": "center",
+      "name": "Center (Overall)",
+      "lead": "Heather Bailey + Morgan",
+      "page": "HeatherBailey.html",
+      "docs": [
+        {
+          "label": "Specific Aims",
+          "rows": [
+            "8715818422501252"
+          ]
+        },
+        {
+          "label": "Research Strategy, Sections A–E",
+          "rows": [
+            "7308443538947972",
+            "1678944004734852",
+            "6182543632105348",
+            "3930743818420100",
+            "8434343445790596"
+          ]
+        }
+      ],
+      "revise": "2268282237222788",
+      "reviewers": [
+        {
+          "name": "Mary Lou Marino",
+          "emailed": null,
+          "received": null
+        },
+        {
+          "name": "Carl Ade",
+          "emailed": null,
+          "received": null
+        },
+        {
+          "name": "Laura Hohenbary",
+          "emailed": null,
+          "received": null
+        },
+        {
+          "name": "Jurgen Richt",
+          "emailed": null,
+          "received": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "key": "admin",
+      "name": "Admin Core",
+      "lead": "Heather Bailey + Morgan",
+      "page": "HeatherBailey.html",
+      "docs": [
+        {
+          "label": "Specific Aims",
+          "rows": [
+            "579432376958852"
+          ]
+        },
+        {
+          "label": "Research Strategy",
+          "rows": [
+            "5083032004329348"
+          ]
+        }
+      ],
+      "revise": "2549757213933444",
+      "reviewers": [
+        {
+          "name": "Mary Lou Marino",
+          "emailed": null,
+          "received": null
+        },
+        {
+          "name": "Carl Ade",
+          "emailed": null,
+          "received": null
+        },
+        {
+          "name": "Laura Hohenbary",
+          "emailed": null,
+          "received": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "key": "neuro",
+      "name": "Neuroscience Core",
+      "lead": "Chip Pickens + Heather Bailey",
+      "page": "Chip.html",
+      "docs": [
+        {
+          "label": "Specific Aims",
+          "rows": [
+            "8179256748146564"
+          ]
+        },
+        {
+          "label": "Research Strategy",
+          "rows": [
+            "3112707167354756"
+          ]
+        }
+      ],
+      "revise": "2690494702288772",
+      "reviewers": [
+        {
+          "name": "Les Loschky",
+          "emailed": null,
+          "received": null
+        },
+        {
+          "name": "Peter Balsam",
+          "emailed": null,
+          "received": null
+        },
+        {
+          "name": "Mary Lou Marino",
+          "emailed": null,
+          "received": null
+        },
+        {
+          "name": "Mary Cain",
+          "emailed": null,
+          "received": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "key": "ni",
+      "name": "NI Core",
+      "lead": "Doina Caragea",
+      "page": "Doina.html",
+      "docs": [
+        {
+          "label": "Specific Aims",
+          "rows": [
+            "860907353669508"
+          ]
+        },
+        {
+          "label": "Research Strategy",
+          "rows": [
+            "7616306794725252"
+          ]
+        }
+      ],
+      "revise": "7194094329659268",
+      "reviewers": [
+        {
+          "name": "Carl Ade",
+          "emailed": "2026-12-04",
+          "received": null
+        },
+        {
+          "name": "Dan Andreson",
+          "emailed": "2026-12-04",
+          "received": null
+        },
+        {
+          "name": "Mark McCourt",
+          "emailed": "2026-12-04",
+          "received": null
+        },
+        {
+          "name": "Mary Lou Marino",
+          "emailed": "2026-12-04",
+          "received": "2026-12-04"
+        }
+      ],
+      "notes": [
+        "Doina finished early! Able to email early."
+      ]
+    },
+    {
+      "key": "srp",
+      "name": "SRP Core",
+      "lead": "Carl Ade",
+      "page": "CarlAde.html",
+      "docs": [
+        {
+          "label": "Specific Aims",
+          "rows": [
+            "4379344562552708"
+          ]
+        },
+        {
+          "label": "Research Strategy",
+          "rows": [
+            "8882944189923204"
+          ]
+        }
+      ],
+      "revise": "7968150515613572",
+      "reviewers": [
+        {
+          "name": "Heather Bailey",
+          "emailed": null,
+          "received": null
+        },
+        {
+          "name": "Jeff Zacks",
+          "emailed": null,
+          "received": null
+        },
+        {
+          "name": "Mary Lou Marino",
+          "emailed": null,
+          "received": null
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

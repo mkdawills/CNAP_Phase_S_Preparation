@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>External Review — CNAP Phase S Proposal Hub</title>
+<link rel="stylesheet" href="site.css?v=20261102a">
+<link rel="stylesheet" href="sidebar.css?v=7">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;family=Archivo:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F6FA}
+.er-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+@media (max-width:900px){.er-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.er-stats{grid-template-columns:minmax(0,1fr)}}
+.er-stat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.er-stat .k{font-size:12px;letter-spacing:0.08em;text-transform:uppercase;font-weight:700;color:var(--ink-3)}
+.er-stat .v{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.15;color:var(--ink)}
+.er-stat .s{font-size:13.5px;color:var(--ink-2)}
+.er-stat.hl{border-color:var(--purple);box-shadow:inset 3px 0 0 var(--purple)}
+.er-meter{height:8px;background:#EEEAF4;border-radius:4px;overflow:hidden;display:flex;margin-top:6px}
+.er-meter i{display:block;height:100%}
+.er-meter .rc{background:#512888}.er-meter .em{background:#B9A6DA}
+.er-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--ink-2)}
+.er-legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px}
+.dot.rc{background:#512888}.dot.em{background:#B9A6DA}.dot.pl{background:#fff;border:1.5px dashed #B3AAC4}
+.er-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+@media (max-width:420px){.er-grid{grid-template-columns:minmax(0,1fr)}}
+.er-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:90px}
+.er-card.mine{border-color:var(--purple);box-shadow:0 0 0 2px #EDE7F6}
+.er-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.er-top h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:0;line-height:1.2}
+.er-top .lead{display:block;font-size:13.5px;color:var(--ink-3);margin-top:3px}
+.er-badge{font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px;white-space:nowrap;line-height:1}
+.er-badge.b0{background:#fff;color:#6B6579;border:1px dashed #C9C1D9}
+.er-badge.b1{background:#E5E2F8;color:#3B3486}
+.er-badge.b2{background:#FFF1CF;color:#7A5A00}
+.er-badge.b3{background:#DDF1EC;color:#1F6B5E}
+.er-count{display:flex;align-items:baseline;gap:8px}
+.er-count b{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--ink);line-height:1}
+.er-count span{font-size:14px;color:var(--ink-2)}
+.er-segs{display:flex;gap:4px;margin-top:8px}
+.er-segs i{flex:1;height:10px;border-radius:3px;background:#fff;border:1.5px dashed #B3AAC4}
+.er-segs i.em{background:#B9A6DA;border:1.5px solid #B9A6DA}
+.er-segs i.rc{background:#512888;border:1.5px solid #512888}
+.er-revs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.er-revs li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #F0EDF5;font-size:14.5px}
+.er-revs .who{display:flex;align-items:center;gap:8px;min-width:0}
+.er-revs .st{font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+.er-revs .st.rc{color:#512888;font-weight:700}
+.er-next{background:#F6F3FB;border:1px solid #E6DDF4;border-radius:6px;padding:10px 12px;font-size:14px;color:var(--ink-2)}
+.er-next b{color:var(--ink)}
+.er-docs h4{font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#512888;margin:0 0 6px}
+.er-docs ul{list-style:none;margin:0;padding:0}
+.er-docs li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;font-size:14px}
+.er-docs li a{color:var(--ink)}
+.er-docs li a:hover{color:var(--purple)}
+.er-note{font-size:13px;color:var(--ink-3);font-style:italic;margin:0}
+.er-foot{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13.5px;border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+.er-src{margin:14px 0 0}
+.st-pill{display:inline-flex;align-items:center;white-space:nowrap;font-size:12px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px;border:1px solid transparent}
+.st-pill.s0{background:#fff;color:#8A8599;border:1px dashed #C9C1D9}.st-pill.s1{background:#EEECF2;color:#4A4458}.st-pill.s2{background:#EDE6F7;color:#512888}
+.st-pill.sp{background:#DDF1EC;color:#1F6B5E}.st-pill.s3{background:#FFF1CF;color:#7A5A00}.st-pill.s7{background:#E5E2F8;color:#3B3486}
+.st-pill.s4{background:#E3EEF9;color:#2B5C8F}.st-pill.s5{background:#512888;color:#fff}
+.er-flow{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:none}
+@media (max-width:900px){.er-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.er-flow{grid-template-columns:minmax(0,1fr)}}
+.er-flow li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;color:var(--ink-2);position:relative}
+.er-flow li .n{font-family:var(--serif);font-weight:700;color:#B9A6DA;font-size:22px;line-height:1}
+.er-flow li .st-pill{align-self:flex-start}
+.er-flow li .w{font-size:12.5px;color:var(--ink-3);margin-top:auto}
+.er-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:800px){.er-two{grid-template-columns:minmax(0,1fr)}}
+.er-two .card{border-radius:8px}
+.er-list{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--ink-2);font-size:15px}
+@media print{.er-card{break-inside:avoid}.er-flow li{break-inside:avoid}}
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+
+<div class="hub" style="font-family: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif; color: #1F1B2B; background: #F7F6FA; min-height: 100vh;">
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html" title="Back to the Dashboard"><svg class="home-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V21h5v-6h4v6h5V9.5"></path></svg><span>CNAP Phase S Proposal Hub</span></a>
+      <nav class="nav" aria-label="Site">
+        <a class="navlink" href="index.html">Dashboard</a>
+        <details class="nm"><summary><a href="Timeline.html">Team Timeline</a><span class="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></summary>
+          <div class="pop">
+            <a class="hd" href="Timeline.html">Team Timeline</a>
+            <a href="Timeline.html#kickoff">Kickoff to submission (by date)</a>
+            <a href="Timeline.html#bycomponent">The same schedule, by component</a>
+          </div>
+        </details>
+        <details class="nm on"><summary><a href="ExternalReview.html">External Review</a><span class="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></summary>
+          <div class="pop">
+            <a class="hd" href="ExternalReview.html">External Review</a>
+            <a href="ExternalReview.html#components">Where each component stands</a>
+            <a href="ExternalReview.html#how">How the reviewer feedback period works</a>
+          </div>
+        </details>
+        <details class="nm"><summary><a href="Workflow.html">Workflow &amp; Files</a><span class="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></summary>
+          <div class="pop">
+            <a class="hd" href="Workflow.html">Workflow &amp; File Management</a>
+            <a href="Workflow.html#summary">Start here: the short version</a>
+            <a href="Workflow.html#moves">From start to submission: the 5 steps</a>
+            <a href="Workflow.html#smartsheet">Updating your progress</a>
+            <a href="Workflow.html#statuses">Progress status definitions (7 total)</a>
+            <a href="Workflow.html#folders">Folder organization: saving your documents (Dropbox)</a>
+            <a href="Workflow.html#reference">Prior proposals for your reference</a>
+            <a href="Progress.html">Update progress: everyone's assignments</a>
+          </div>
+        </details>
+        <details class="nm"><summary><a href="Guidance.html">Individualized Guidance</a><span class="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></summary>
+          <div class="pop">
+            <a class="hd" href="Guidance.html">Find your individualized guidance</a>
+            <a href="HeatherBailey.html">Dr. Heather Bailey · Center Director (PD/PI), Neuroscience Core</a>
+            <a href="Chip.html">Dr. Charles Pickens · Neuroscience Core Director</a>
+            <a href="Doina.html">Dr. Doina Caragea · NI Core Director</a>
+            <a href="CarlAde.html">Dr. Carl Ade · Associate Director, SRP Core</a>
+            <a href="Roxana.html">Ms. Roxana Ortiz · CNAP Accountant II, Budget Review</a>
+            <a href="Tim.html">Mr. Tim McDaniel · Central Office CPA, Budget Review</a>
+            <a href="Kim.html">Ms. Kim Rewinkel · Central Office, Biosketch Review plus Federal Compliance</a>
+            <a href="Morgan.html">Ms. Morgan Wills · Proposal Coordinator</a>
+          </div>
+        </details>
+        <details class="nm"><summary><a href="PhaseS.html">Phase S Overview &amp; Comparisons</a><span class="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></summary>
+          <div class="pop">
+            <a class="hd" href="PhaseS.html">Phase S Overview &amp; NOFO Comparisons</a>
+            <a href="PhaseS.html#kickoff">Kickoff meeting slides (Oct 29)</a>
+            <a href="PhaseS.html#glance">Proposal components at a glance</a>
+            <a href="PhaseS.html#evs">COBRE-E vs. COBRE-S</a>
+            <a href="PhaseS.html#changes">Differences from previous NOFOs</a>
+            <a href="PhaseS.html#pi">Eligibility: Center Director</a>
+          </div>
+        </details>
+        <details class="nm"><summary><a href="StrategicPlan.html">K-State Strategic Plan</a><span class="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></summary>
+          <div class="pop">
+            <a class="hd" href="StrategicPlan.html">K-State Strategic Plan alignment</a>
+            <a href="StrategicPlan.html#ks1">What the NOFO asks for</a>
+            <a href="StrategicPlan.html#ks2">Next-Gen K-State in brief</a>
+            <a href="StrategicPlan.html#ks3">Plan language that connects to COBRE-S</a>
+            <a href="StrategicPlan.html#ks4">Notes for writers</a>
+          </div>
+        </details>
+        <details class="nm"><summary><a href="SRP.html">SRP Core</a><span class="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></summary>
+          <div class="pop">
+            <a class="hd" href="SRP.html">SRP Core &amp; SRP Investigators</a>
+            <a href="SRP.html#srpdir">The SRP Core Director</a>
+            <a href="SRP.html#srp1">How SIs are chosen</a>
+            <a href="SRP.html#srp2">Requirements every SI must meet</a>
+            <a href="SRP.html#srp3">Eligible career stages</a>
+            <a href="SRP.html#srp4">While an SI is supported</a>
+            <a href="SRP.html#srp5">When an SI leaves the program</a>
+            <a href="SRP.html#srp6">Adding a new SI after the award</a>
+          </div>
+        </details>
+        <details class="nm"><summary><a href="Conventions.html">Formatting Conventions</a><span class="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></summary>
+          <div class="pop">
+            <a class="hd" href="Conventions.html">Formatting Conventions</a>
+            <a href="Conventions.html#names">Names and terms</a>
+            <a href="Conventions.html#format">NIH format (required)</a>
+            <a href="Conventions.html#tables">Tables and figures</a>
+            <a href="Conventions.html#refs">References</a>
+          </div>
+        </details>
+        <details class="nm"><summary><a href="Review.html">Review Criteria</a><span class="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></summary>
+          <div class="pop">
+            <a class="hd" href="Review.html">Review Criteria</a>
+            <a href="Review.html#rc1">Administrative Core</a>
+            <a href="Review.html#rc2">Research Cores</a>
+            <a href="Review.html#rc3">Scientific Research Program</a>
+            <a href="Review.html#rc4">General criterion: Significance</a>
+            <a href="Review.html#rc5">General criterion: Investigators</a>
+            <a href="Review.html#rc6">General criterion: Innovation</a>
+            <a href="Review.html#rc7">General criterion: Approach</a>
+            <a href="Review.html#rc8">General criterion: Environment</a>
+            <a href="Review.html#rc9">After peer review: funding considerations</a>
+          </div>
+        </details>
+        <details class="nm"><summary><a href="Definitions.html">Definitions</a><span class="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></summary>
+          <div class="pop">
+            <a class="hd" href="Definitions.html">Definitions (key terms)</a>
+            <a href="Definitions.html#kt1">Program and phases</a>
+            <a href="Definitions.html#kt2">Capacity and infrastructure</a>
+            <a href="Definitions.html#kt3">Center components</a>
+            <a href="Definitions.html#kt4">People</a>
+            <a href="Definitions.html#kt5">Plans and funding rules</a>
+            <a href="Definitions.html#kt6">Review</a>
+          </div>
+        </details>
+      </nav>
+      <div class="quick">
+        <a class="btn sm backbtn" href="index.html" data-back="1" title="Go back to the page you were just on">&larr; Back</a>
+        <a class="btn sm" href="FAQ.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>CNAP FAQ</a>
+        <a class="btn sm" href="https://files.simpler.grants.gov/opportunities/77942f5d-0b5f-4656-bfd7-a6148b1624a4/attachments/55f55944-4b0c-4a90-9e33-75b064598558/PAR-27-055-Full-Announcement.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h6"></path></svg>Full NOFO</a>
+        <a class="btn sm" href="https://nigms.nih.gov/Research/DRCB/IDeA/Pages/COBRE-faqs" title="NIGMS answers to common COBRE-E/S (PAR-27-055) questions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>NIGMS FAQs</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap pagehead">
+      <p class="eyebrow">Universal resource · Reviewer feedback period</p>
+      <h1 class="h1">External Review</h1>
+      <p class="lede">Where each component's Specific Aims and Research Strategy stand with the outside scientific reviewers, and what to do when the reviews come back.</p>
+      <div class="er-stats" id="er-stats" aria-live="polite"></div>
+    </section>
+
+    <section class="wrap sec" id="components" style="padding-top: 8px;">
+      <div class="sec-head">
+        <div>
+          <h2 class="h2">Where each component stands</h2>
+          <p>Reviewers and dates come from Heather&rsquo;s reviewer list; document statuses come live from Smartsheet.</p>
+        </div>
+        <div class="er-legend" aria-label="Legend">
+          <span><i class="dot rc"></i>Review back</span>
+          <span><i class="dot em"></i>Sent, awaiting review</span>
+          <span><i class="dot pl"></i>Not yet sent</span>
+        </div>
+      </div>
+      <div class="er-grid" id="er-grid"><p class="muted">Loading the reviewer list…</p></div>
+      <p class="small muted er-src" id="er-src"></p>
+    </section>
+
+    <section class="wrap sec band-g" id="how">
+      <div class="sec-head"><div>
+        <h2 class="h2">How the reviewer feedback period works</h2>
+        <p>Your document&rsquo;s Progress status moves through four steps. Each one shows on your guidance page and the Dashboard.</p>
+      </div></div>
+      <ol class="er-flow">
+        <li><span class="n">1</span><span class="st-pill s3">Ready for Review</span><b>You</b> mark your Specific Aims and Research Strategy ready.<span class="w">Your guidance page</span></li>
+        <li><span class="n">2</span><span class="st-pill s7">With External Reviewers</span><b>Morgan</b> emails your drafts to your reviewers and sets this status. Nothing for you to do while you wait.<span class="w">Set by Morgan and Heather</span></li>
+        <li><span class="n">3</span><span class="st-pill s4">Applying Reviewer Feedback</span><b>You</b> make the must-fix revisions Heather and Morgan send you (by Wed, Jan 6).<span class="w">Your guidance page</span></li>
+        <li><span class="n">4</span><span class="st-pill s5">Finalized</span><b>Morgan and Heather</b> do the final review and move your document to FINAL VERSIONS.<span class="w">Set by Morgan and Heather</span></li>
+      </ol>
+      <div class="er-two">
+        <div class="card">
+          <h3 class="h3">When your reviews come back</h3>
+          <ul class="er-list">
+            <li><b>Each review is saved in your WORKING DRAFTS folder</b> as it arrives. The card above shows how many are back.</li>
+            <li><b>Heather and Morgan sort the comments into must-fix items by Wed, Jan 6</b> and send you that list, so you don&rsquo;t have to weigh every comment yourself.</li>
+            <li><b>Fix only the must-fix items.</b> Please don&rsquo;t change scope or budget: budgets are being finalized Jan 8&ndash;15.</li>
+            <li><b>Set your status to &ldquo;Applying Reviewer Feedback&rdquo;</b> when you start, and let Morgan and Heather know when you&rsquo;re done.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="h3">Good to know</h3>
+          <ul class="er-list">
+            <li><b>Please don&rsquo;t contact reviewers directly.</b> Send questions about a comment to Morgan and Heather, who will gladly follow up with the reviewer.</li>
+            <li><b>Reviews are due back Mon, Jan 4</b>, after K-State&rsquo;s winter break (Dec 19 to Jan 3). You&rsquo;re welcome to read reviews as they arrive, but please wait for the must-fix list before revising.</li>
+            <li><b>Revisions are due Mon, Jan 11.</b> You&rsquo;ll find them on your guidance page as &ldquo;Revise Specific Aims + Research Strategy per external review.&rdquo;</li>
+            <li>Reviewers score against the NOFO&rsquo;s review criteria. See <a href="Review.html">Review Criteria</a> for the questions they&rsquo;ll ask.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="foot">
+    <div class="wrap">
+      <img class="logo" src="assets/cnap-logo.jpg" alt="CNAP Center — Cognitive &amp; Neurobiological Approaches to Plasticity">
+      <span>CNAP Center · Phase S (COBRE-S) Application · <a href="https://files.simpler.grants.gov/opportunities/77942f5d-0b5f-4656-bfd7-a6148b1624a4/attachments/55f55944-4b0c-4a90-9e33-75b064598558/PAR-27-055-Full-Announcement.html">PAR-27-055</a></span>
+      <span>Source: Cadence Overview · Live tracker: <a href="https://app.smartsheet.com/sheets/R9cphxw5McqvH7RWRVJG6rGwWh8RR265M7GRwx21">Smartsheet</a> · Questions: Morgan, <a href="mailto:mkwills@ksu.edu">mkwills@ksu.edu</a></span>
+    </div>
+  </footer>
+</div>
+
+<script src="hub-config.js"></script>
+<script>
+// External Review page. Reviewers and dates come from reviews.json (made from Heather's reviewer
+// spreadsheet by scripts/reviews_from_xlsx.py). Document statuses come live from Smartsheet
+// through the hub's relay (hub-config.js), and each document links to its assignment (go.html).
+(function () {
+  const ORDER = ['', 'Not Started', 'In Progress', 'Passed to a contributor', 'Ready for Review', 'With External Reviewers', 'Applying Reviewer Feedback', 'Finalized'];
+  const PILL = { 'Not Started': 's1', 'In Progress': 's2', 'Passed to a contributor': 'sp', 'Ready for Review': 's3', 'With External Reviewers': 's7', 'Applying Reviewer Feedback': 's4', 'Finalized': 's5' };
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const D = (iso) => new Date(iso + 'T12:00:00');
+  const fmt = (iso) => iso ? D(iso).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : '';
+  const pill = (p) => '<span class="st-pill ' + (PILL[p] || 's0') + '">' + esc(p || 'No status yet') + '</span>';
+  const today = new Date(); today.setHours(12, 0, 0, 0);
+  const daysTo = (iso) => Math.round((D(iso) - today) / 86400000);
+  const grid = document.getElementById('er-grid');
+
+  fetch('reviews.json', { cache: 'no-store' }).then((r) => r.json()).then((data) => {
+    const comps = data.components;
+    const dt = data.dates;
+    let rows = null;
+    const draw = () => {
+      let N = 0, E = 0, R = 0, sent = 0;
+      comps.forEach((c) => {
+        const n = c.reviewers.length, e = c.reviewers.filter((x) => x.emailed).length, r = c.reviewers.filter((x) => x.received).length;
+        N += n; E += e; R += r; if (e) sent++;
+      });
+      const dd = daysTo(dt.reviewsDue);
+      document.getElementById('er-stats').innerHTML =
+        '<div class="er-stat hl"><span class="k">Reviews back</span><span class="v">' + R + ' of ' + N + '</span>' +
+          '<div class="er-meter" role="img" aria-label="' + R + ' reviews back, ' + (E - R) + ' sent and awaiting review, ' + (N - E) + ' not yet sent">' +
+          '<i class="rc" style="width:' + (N ? R / N * 100 : 0) + '%"></i><i class="em" style="width:' + (N ? (E - R) / N * 100 : 0) + '%"></i></div>' +
+          '<span class="s">' + E + ' of ' + N + ' reviews sent so far</span></div>' +
+        '<div class="er-stat"><span class="k">Components sent</span><span class="v">' + sent + ' of ' + comps.length + '</span><span class="s">Drafts go out ' + esc(fmt(dt.sent)) + '</span></div>' +
+        '<div class="er-stat"><span class="k">Reviews due back</span><span class="v">' + esc(fmt(dt.reviewsDue)) + '</span><span class="s">' +
+          (dd > 1 ? dd + ' days from today' : dd === 1 ? 'Tomorrow' : dd === 0 ? 'Today' : 'Reviews are in') + '</span></div>' +
+        '<div class="er-stat"><span class="k">Revisions due</span><span class="v">' + esc(fmt(dt.revisionsDue)) + '</span><span class="s">Must-fix changes to Aims and Strategy</span></div>';
+
+      grid.innerHTML = comps.map((c) => {
+        const n = c.reviewers.length, e = c.reviewers.filter((x) => x.emailed).length, r = c.reviewers.filter((x) => x.received).length;
+        const badge = n && r === n ? ['b3', 'All reviews back'] : r ? ['b2', 'Reviews coming in'] : e ? ['b1', 'With reviewers'] : ['b0', 'Not yet sent'];
+        const segs = c.reviewers.map((x) => '<i class="' + (x.received ? 'rc' : x.emailed ? 'em' : '') + '"></i>').join('');
+        const revs = c.reviewers.map((x, i) => '<li><span class="who"><i class="dot ' + (x.received ? 'rc' : x.emailed ? 'em' : 'pl') + '"></i>' +
+          esc(data.showNames ? x.name : 'Reviewer ' + (i + 1)) + '</span><span class="st' + (x.received ? ' rc' : '') + '">' +
+          (x.received ? 'Review back ' + esc(fmt(x.received)) : x.emailed ? 'Sent ' + esc(fmt(x.emailed)) : 'Not yet sent') + '</span></li>').join('');
+        // Live document statuses (least advanced row shown for multi-part documents).
+        const byId = rows ? Object.fromEntries(rows.map((x) => [String(x.id), x])) : {};
+        const statusOf = (ids) => {
+          const ps = ids.map((id) => (byId[id] || {}).progress || '');
+          return ps.reduce((a, b) => (ORDER.indexOf(b) < ORDER.indexOf(a) ? b : a), ps[0]);
+        };
+        const docLine = (label, ids, extra) => '<li><a href="go.html?row=' + esc(ids[0]) + '">' + esc(label) + extra + '</a>' + (rows ? pill(statusOf(ids)) : '') + '</li>';
+        const docs = c.docs.map((d) => docLine(d.label, d.rows, '')).join('') +
+          docLine('Revisions per review', [c.revise], ' <span class="muted">· due ' + esc(fmt(dt.revisionsDue)) + '</span>');
+        // The plain-language next step for the writer.
+        let next;
+        const notReady = rows ? c.docs.filter((d) => ORDER.indexOf(statusOf(d.rows)) < ORDER.indexOf('Ready for Review')).map((d) => d.label) : [];
+        if (badge[0] === 'b0') next = '<b>Next:</b> drafts go to reviewers ' + esc(fmt(dt.sent)) + '.' + (notReady.length ? ' Still to mark Ready for Review: ' + esc(notReady.join(' and ')) + '.' : '');
+        else if (badge[0] === 'b1') next = '<b>Nothing to do yet.</b> Reviews are due back ' + esc(fmt(dt.reviewsDue)) + '.';
+        else if (badge[0] === 'b2') next = '<b>' + r + ' of ' + n + ' reviews are back</b> and saved in WORKING DRAFTS. The rest are due ' + esc(fmt(dt.reviewsDue)) + '; Heather and Morgan then send you the must-fix list by ' + esc(fmt(dt.sorted)) + '.';
+        else next = '<b>All reviews are back.</b> Heather and Morgan send you the must-fix list by ' + esc(fmt(dt.sorted)) + '; then set your status to Applying Reviewer Feedback and revise by ' + esc(fmt(dt.revisionsDue)) + '.';
+        const first = byId[c.docs[0].rows[0]] || {};
+        const folder = first.folder ? '<a href="' + esc(first.folder) + '" target="_blank" rel="noopener">Reviews are saved in WORKING DRAFTS</a>' : '';
+        return '<article class="er-card" id="' + esc(c.key) + '">' +
+          '<div class="er-top"><div><h3>' + esc(c.name) + '</h3><span class="lead">' + esc(c.lead) + '</span></div><span class="er-badge ' + badge[0] + '">' + badge[1] + '</span></div>' +
+          '<div><div class="er-count"><b>' + r + ' of ' + n + '</b><span>reviews back</span></div><div class="er-segs" aria-hidden="true">' + segs + '</div></div>' +
+          '<ul class="er-revs">' + revs + '</ul>' +
+          (c.notes && c.notes.length ? '<p class="er-note">' + c.notes.map(esc).join(' ') + '</p>' : '') +
+          '<div class="er-next">' + next + '</div>' +
+          '<div class="er-docs"><h4>Documents under review</h4><ul>' + docs + '</ul></div>' +
+          '<div class="er-foot"><a href="' + esc(c.page) + '">Open the guidance page</a>' + (folder ? folder : '') + '</div>' +
+          '</article>';
+      }).join('');
+      document.getElementById('er-src').innerHTML = 'Reviewer list updated ' + esc(data.updatedLabel) + ' from Heather&rsquo;s reviewer spreadsheet. ' +
+        (rows ? 'Document statuses are live from Smartsheet.' : (window.CNAP_API ? 'Loading document statuses from Smartsheet…' : ''));
+      // ?c=ni or #ni highlights one component's card.
+      const want = (new URLSearchParams(location.search).get('c') || location.hash.slice(1)).toLowerCase();
+      const card = want && document.getElementById(want);
+      if (card) { card.classList.add('mine'); if (!draw.scrolled) { draw.scrolled = true; setTimeout(() => card.scrollIntoView({ block: 'start' }), 60); } }
+    };
+    draw();
+    const api = (window.CNAP_API || '').replace(/\/+$/, '');
+    if (api) {
+      fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'tasks' }) })
+        .then((r) => r.json()).then((j) => { if (!j.error) { rows = j.rows || []; draw(); } }).catch(() => {});
+    }
+  }).catch(() => { grid.innerHTML = '<p class="muted">The reviewer list couldn&rsquo;t load. Please refresh to try again.</p>'; });
+})();
+</script>
+<script src="sidebar.js?v=9"></script>
+<script src="pdf.js?v=1"></script>
+</body>
+</html>

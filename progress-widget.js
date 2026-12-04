@@ -39,6 +39,7 @@ details.acc.deep-hit,.up-item.deep-hit{scroll-margin-top:90px}
 .st-pill.sp{background:#DDF1EC;color:#1F6B5E}
 .st-pill.s3{background:#FFF1CF;color:#7A5A00}
 .st-pill.s4{background:#E3EEF9;color:#2B5C8F}
+.st-pill.s7{background:#E5E2F8;color:#3B3486}
 .st-pill.s5{background:#512888;color:#fff}
 .st-pill.loading{background:#F3F2F6;color:#B2ADBD}
 .st-box{display:flex;flex-direction:column;gap:12px;margin:0 0 16px;padding:12px 14px;background:#F7F4FC;border:1px solid #E1D8F0;border-radius:6px}
@@ -92,15 +93,16 @@ details.acc.deep-hit,.up-item.deep-hit{scroll-margin-top:90px}
   }));
   const redraw = () => views.forEach((v) => v());
 
-  const pillClass = (p) => p === PASSED ? 'sp' : ({ 'Not Started': 's1', 'In Progress': 's2', 'Ready for Review': 's3', 'Applying Reviewer Feedback': 's4', 'Finalized': 's5' }[p] || 's0');
+  const pillClass = (p) => p === PASSED ? 'sp' : ({ 'Not Started': 's1', 'In Progress': 's2', 'Ready for Review': 's3', 'With External Reviewers': 's7', 'Applying Reviewer Feedback': 's4', 'Finalized': 's5' }[p] || 's0');
   const pillText = (r) => r.progress === PASSED ? (r.passedTo ? 'Passed to ' + first(r.passedTo) : 'Passed on') : (r.progress || 'No status yet');
   const order = (p) => { const i = (data.statuses || []).indexOf(p); return p ? (i < 0 ? 99 : i + 1) : 0; };
 
   // One row's status control: the dropdown, the pass form, and who it was passed to with the note.
-  // lockFinal: on personal pages only Morgan and Heather's final step, "Finalized", can't be chosen.
+  // lockFinal: on personal pages, Morgan and Heather's own steps ("With External Reviewers" and "Finalized") can't be chosen.
+  const STAFF_ONLY = ['With External Reviewers', 'Finalized'];
   const control = (r, label, lockFinal) => {
     const opts = ['<option value=""' + (r.progress ? '' : ' selected') + ' disabled>No status yet</option>'].concat((data.statuses || []).map((s) => {
-      const locked = lockFinal && s === 'Finalized';
+      const locked = lockFinal && STAFF_ONLY.includes(s) && s !== r.progress;
       // The pass choice reads as an action ("Pass to…") until it's done, then as a state ("Passed to Carl").
       if (s === PASSED) return r.progress === PASSED
         ? '<option value="' + esc(s) + '" selected>Passed to ' + esc(first(r.passedTo) || 'a contributor') + '</option><option value="' + REPASS + '">Pass to someone else</option>'

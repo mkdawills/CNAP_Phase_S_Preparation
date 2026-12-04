@@ -13,6 +13,7 @@
     'index.html': svg('<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>'),
     'Guidance.html': svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
     'Timeline.html': svg('<rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/>'),
+    'ExternalReview.html': svg('<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12.5h5"/>'),
     'Workflow.html': svg('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
     'Conventions.html': svg('<path d="M4 7V5h16v2M9 19h6M12 5v14"/>'),
     'Review.html': svg('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'),
@@ -26,7 +27,7 @@
   const GROUPS = [
     { name: '', pages: ['index.html'] },
     { name: 'Your Guidance', pages: ['Guidance.html'] },
-    { name: 'Universal Guidelines', pages: ['Timeline.html', 'Workflow.html', 'Conventions.html', 'Review.html'] },
+    { name: 'Universal Guidelines', pages: ['Timeline.html', 'ExternalReview.html', 'Workflow.html', 'Conventions.html', 'Review.html'] },
     { name: 'Background', pages: ['PhaseS.html', 'StrategicPlan.html', 'SRP.html', 'Definitions.html'] },
   ];
   const shortKid = (t) => { const name = t.split(' · ')[0]; return /^(Dr|Mr|Ms|Mrs)\. /.test(name) ? name.replace(/^(Dr|Mr|Ms|Mrs)\. /, '') : t; };
