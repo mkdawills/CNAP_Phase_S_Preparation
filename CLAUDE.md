@@ -23,11 +23,13 @@ Morgan Wills (Proposal Coordinator, mkwills@ksu.edu) maintains it. Heather Baile
 - **Dashboard** (`index.html`) renders from a template and re-renders every second; `progress.json` is refreshed by a scheduled job.
 - **Calendar files** in `cal/*.ics` hold each person's due dates. Keep them in step with the pages: CRLF line endings, lines folded at 75 octets.
 - **Smartsheet automations:**
-  - 7-day, 2-day, and past-due check-in reminders per person. None fall on a weekend: the 2-day ones use the hidden "2-Day Reminder Date" column (weekend → Friday before), and the check-ins and the past-due alert use the hidden "Check-in Date" column (next weekday after the due date);
+  - 7-day, 2-day, and past-due check-in reminders per person. None fall on a weekend: the 7-day ones use the hidden "7-Day Reminder Date" column, the 2-day ones use the hidden "2-Day Reminder Date" column (weekend → Friday before), and the check-ins and the past-due alert use the hidden "Check-in Date" column (next weekday after the due date);
   - "Ready for Review" and past-due alerts to Morgan and Heather;
   - "assignment passed to you", which fires on changes to Last passed.
 
   Reminders only reach people the sheet is shared with; everyone on the team is shared as a Viewer.
+- **Winter break (Sat, Dec 19 – Sun, Jan 3): no reminder emails.** The hidden formula columns "7-Day Reminder Date" (drives the 7-day reminders), "2-Day Reminder Date", and "Check-in Date" move any date in the break to Fri, Dec 18 (reminders) or Mon, Jan 4 (check-ins). Emails triggered by people's own actions (Ready for Review, passed to you) still send.
+- **Hub link column:** each row's "Open in the Hub" links to `go.html?row=<row id>`, which opens that assignment on the Responsible person's guidance page (`Name.html#row-<id>`; a shared row shows a short choice). Every email automation includes it. **New rows need their Hub link filled in** (value "Open in the Hub", hyperlink to go.html?row=<new row id>).
 
 ## People and components
 
