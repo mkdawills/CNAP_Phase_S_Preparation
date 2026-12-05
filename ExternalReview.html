@@ -328,8 +328,19 @@ body{margin:0;background:#F7F6FA}
           docLine('Revisions per review', [c.revise], ' <span class="muted">· due ' + esc(fmt(dt.revisionsDue)) + '</span>');
         // The plain-language next step for the writer.
         let next;
-        const notReady = rows ? c.docs.filter((d) => ORDER.indexOf(statusOf(d.rows)) < ORDER.indexOf('Ready for Review')).map((d) => d.label) : [];
-        if (badge[0] === 'b0') next = '<b>Next:</b> drafts go to reviewers ' + esc(fmt(dt.sent)) + '.' + (notReady.length ? ' Still to mark Ready for Review: ' + esc(notReady.join(' and ')) + '.' : '');
+        const notReady = rows ? c.docs.filter((d) => ORDER.indexOf(statusOf(d.rows)) < ORDER.indexOf('Ready for Review')) : [];
+        const showsAs = (d) => {
+          if (d.rows.length > 1) {
+            const ready = d.rows.filter((id) => ORDER.indexOf((byId[id] || {}).progress || '') >= ORDER.indexOf('Ready for Review')).length;
+            return 'has ' + ready + ' of ' + d.rows.length + ' sections marked Ready for Review';
+          }
+          const st = statusOf(d.rows); return st ? 'still shows &ldquo;' + esc(st) + '&rdquo;' : 'has no status yet';
+        };
+        const plural = notReady.length > 1 || notReady.some((d) => d.rows.length > 1);
+        if (badge[0] === 'b0') next = notReady.length
+          ? '<b>Before ' + esc(fmt(dt.sent)) + ':</b> ' + notReady.map((d) => 'the ' + esc(d.label) + ' ' + showsAs(d)).join(', and ') +
+            '. When ' + (plural ? 'they&rsquo;re' : 'it&rsquo;s') + ' ready for the reviewers, please set ' + (plural ? 'them' : 'it') + ' to &ldquo;Ready for Review.&rdquo;'
+          : '<b>All set.</b> Everything is marked Ready for Review; Morgan sends the drafts to the reviewers ' + esc(fmt(dt.sent)) + '.';
         else if (badge[0] === 'b1') next = '<b>Nothing to do yet.</b> Reviews are due back ' + esc(fmt(dt.reviewsDue)) + '.';
         else if (badge[0] === 'b2') next = '<b>' + r + ' of ' + n + ' reviews are back</b> and saved in WORKING DRAFTS. The rest are due ' + esc(fmt(dt.reviewsDue)) + '; Heather and Morgan then send you the must-fix list by ' + esc(fmt(dt.sorted)) + '.';
         else next = '<b>All reviews are back.</b> Heather and Morgan send you the must-fix list by ' + esc(fmt(dt.sorted)) + '; then set your status to Applying Reviewer Feedback and revise by ' + esc(fmt(dt.revisionsDue)) + '.';
