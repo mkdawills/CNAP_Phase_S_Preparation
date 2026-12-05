@@ -5,7 +5,8 @@
 //   <div class="er-grid" data-er="ni"></div>   one component (or several: data-er="center,admin")
 //
 // Reviewers and dates come from reviews.json (made from Heather's reviewer spreadsheet by
-// scripts/reviews_from_xlsx.py; a component's "reviewsFolder" links its own Dropbox folder).
+// scripts/reviews_from_xlsx.py; "reviewsFolder" is the shared Dropbox folder where reviews are saved,
+// and a component's own "reviewsFolder" would override it).
 // Document statuses come live from Smartsheet through the hub's relay (hub-config.js), and each
 // document links to its assignment (go.html). Needs hub-config.js loaded first.
 (function () {
@@ -108,9 +109,10 @@
           docLine('Revisions per review', [c.revise], ' <span class="muted">· due ' + esc(fmt(dt.revisionsDue)) + '</span>');
         // Where reviews are saved: the component's own reviews folder, or else its WORKING DRAFTS folder.
         const first = byId[c.docs[0].rows[0]] || {};
-        const revUrl = c.reviewsFolder || first.folder || '';
-        const folder = revUrl ? '<a href="' + esc(revUrl) + '" target="_blank" rel="noopener">' + (c.reviewsFolder ? 'Open the reviews folder (Dropbox)' : 'Reviews are saved in WORKING DRAFTS') + '</a>' : '';
-        const where = c.reviewsFolder ? '<a href="' + esc(c.reviewsFolder) + '" target="_blank" rel="noopener">the reviews folder</a>' : 'WORKING DRAFTS';
+        const own = c.reviewsFolder || data.reviewsFolder || '';
+        const revUrl = own || first.folder || '';
+        const folder = revUrl ? '<a href="' + esc(revUrl) + '" target="_blank" rel="noopener">' + (own ? 'Open the External Reviews folder (Dropbox)' : 'Reviews are saved in WORKING DRAFTS') + '</a>' : '';
+        const where = own ? 'the <a href="' + esc(own) + '" target="_blank" rel="noopener">External Reviews folder</a>' : 'WORKING DRAFTS';
         // The plain-language next step for the writer.
         const notReady = rows ? c.docs.filter((d) => ORDER.indexOf(statusOf(d.rows)) < ORDER.indexOf('Ready for Review')) : [];
         const showsAs = (d) => {
@@ -148,6 +150,8 @@
       };
 
       const draw = () => {
+        const fl = document.getElementById('er-folder');
+        if (fl && data.reviewsFolder) { fl.href = data.reviewsFolder; fl.hidden = false; }
         if (statsEl) {
           let N = 0, E = 0, R = 0, sent = 0;
           comps.forEach((c) => {
