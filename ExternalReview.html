@@ -25,9 +25,11 @@ body{margin:0;background:#F7F6FA}
 .er-legend span{display:inline-flex;align-items:center;gap:6px}
 .dot{display:inline-block;width:11px;height:11px;border-radius:3px}
 .dot.rc{background:#512888}.dot.em{background:#B9A6DA}.dot.pl{background:#fff;border:1.5px dashed #B3AAC4}
-.er-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
-@media (max-width:420px){.er-grid{grid-template-columns:minmax(0,1fr)}}
-.er-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:90px}
+.er-grid{display:flex;flex-direction:column;gap:16px}
+.er-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 32px;align-items:start}
+.er-body > div{display:flex;flex-direction:column;gap:14px;min-width:0}
+@media (max-width:760px){.er-body{grid-template-columns:minmax(0,1fr)}}
+.er-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px 22px 16px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:90px}
 .er-card.mine{border-color:var(--purple);box-shadow:0 0 0 2px #EDE7F6}
 .er-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .er-top h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:0;line-height:1.2}
@@ -333,11 +335,14 @@ body{margin:0;background:#F7F6FA}
         const folder = first.folder ? '<a href="' + esc(first.folder) + '" target="_blank" rel="noopener">Reviews are saved in WORKING DRAFTS</a>' : '';
         return '<article class="er-card" id="' + esc(c.key) + '">' +
           '<div class="er-top"><div><h3>' + esc(c.name) + '</h3><span class="lead">' + esc(c.lead) + '</span></div><span class="er-badge ' + badge[0] + '">' + badge[1] + '</span></div>' +
-          '<div><div class="er-count"><b>' + r + ' of ' + n + '</b><span>reviews back</span></div><div class="er-segs" aria-hidden="true">' + segs + '</div></div>' +
-          '<ul class="er-revs">' + revs + '</ul>' +
-          (c.notes && c.notes.length ? '<p class="er-note">' + c.notes.map(esc).join(' ') + '</p>' : '') +
-          '<div class="er-next">' + next + '</div>' +
-          '<div class="er-docs"><h4>Documents under review</h4><ul>' + docs + '</ul></div>' +
+          '<div class="er-body"><div>' +
+            '<div><div class="er-count"><b>' + r + ' of ' + n + '</b><span>reviews back</span></div><div class="er-segs" aria-hidden="true">' + segs + '</div></div>' +
+            '<ul class="er-revs">' + revs + '</ul>' +
+            (c.notes && c.notes.length ? '<p class="er-note">' + c.notes.map(esc).join(' ') + '</p>' : '') +
+          '</div><div>' +
+            '<div class="er-next">' + next + '</div>' +
+            '<div class="er-docs"><h4>Documents under review</h4><ul>' + docs + '</ul></div>' +
+          '</div></div>' +
           '<div class="er-foot"><a href="' + esc(c.page) + '">Open the guidance page</a>' + (folder ? folder : '') + '</div>' +
           '</article>';
       }).join('');
