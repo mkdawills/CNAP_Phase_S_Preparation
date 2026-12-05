@@ -106,7 +106,7 @@
         };
         const docLine = (label, ids, extra) => '<li><a href="go.html?row=' + esc(ids[0]) + '">' + esc(label) + extra + '</a>' + (rows ? pill(statusOf(ids)) : '') + '</li>';
         const docs = c.docs.map((d) => docLine(d.label, d.rows, '')).join('') +
-          docLine('Revisions per review', [c.revise], ' <span class="muted">· due ' + esc(fmt(dt.revisionsDue)) + '</span>');
+          docLine(onFullPage ? 'Revisions' : 'Your revisions', [c.revise], ' <span class="muted">· due ' + esc(fmt(dt.revisionsDue)) + '</span>');
         // Where reviews are saved: the component's own reviews folder, or else its WORKING DRAFTS folder.
         const first = byId[c.docs[0].rows[0]] || {};
         const own = c.reviewsFolder || '';
