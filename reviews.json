@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-04",
-  "updatedLabel": "Fri, Dec 4, 2026",
+  "updated": "2026-12-07",
+  "updatedLabel": "Mon, Dec 7, 2026",
   "source": "Phase S - Expert Reviewers by Component (HB)",
   "showNames": true,
   "dates": {
@@ -37,22 +37,27 @@
       "reviewers": [
         {
           "name": "Mary Lou Marino",
-          "emailed": null,
+          "emailed": "2026-12-07",
           "received": null
         },
         {
           "name": "Carl Ade",
-          "emailed": null,
+          "emailed": "2026-12-07",
           "received": null
         },
         {
           "name": "Laura Hohenbary",
-          "emailed": null,
+          "emailed": "2026-12-07",
           "received": null
         },
         {
           "name": "Jurgen Richt",
-          "emailed": null,
+          "emailed": "2026-12-07",
+          "received": null
+        },
+        {
+          "name": "Beth Montelone",
+          "emailed": "2026-12-07",
           "received": null
         }
       ],
@@ -82,17 +87,22 @@
       "reviewers": [
         {
           "name": "Mary Lou Marino",
-          "emailed": null,
+          "emailed": "2026-12-07",
           "received": null
         },
         {
           "name": "Carl Ade",
-          "emailed": null,
+          "emailed": "2026-12-07",
           "received": null
         },
         {
           "name": "Laura Hohenbary",
-          "emailed": null,
+          "emailed": "2026-12-07",
+          "received": null
+        },
+        {
+          "name": "Beth Montelone",
+          "emailed": "2026-12-07",
           "received": null
         }
       ],
@@ -122,22 +132,27 @@
       "reviewers": [
         {
           "name": "Les Loschky",
-          "emailed": null,
+          "emailed": "2026-12-07",
           "received": null
         },
         {
           "name": "Peter Balsam",
-          "emailed": null,
+          "emailed": "2026-12-07",
           "received": null
         },
         {
           "name": "Mary Lou Marino",
-          "emailed": null,
+          "emailed": "2026-12-07",
           "received": null
         },
         {
           "name": "Mary Cain",
-          "emailed": null,
+          "emailed": "2026-12-07",
+          "received": null
+        },
+        {
+          "name": "Beth Montelone",
+          "emailed": "2026-12-07",
           "received": null
         }
       ],
@@ -184,6 +199,11 @@
           "name": "Mary Lou Marino",
           "emailed": "2026-12-04",
           "received": "2026-12-04"
+        },
+        {
+          "name": "Beth Montelone",
+          "emailed": "2026-12-04",
+          "received": null
         }
       ],
       "notes": [
@@ -214,17 +234,22 @@
       "reviewers": [
         {
           "name": "Heather Bailey",
-          "emailed": null,
+          "emailed": "2026-12-07",
           "received": null
         },
         {
           "name": "Jeff Zacks",
-          "emailed": null,
+          "emailed": "2026-12-07",
           "received": null
         },
         {
           "name": "Mary Lou Marino",
-          "emailed": null,
+          "emailed": "2026-12-07",
+          "received": null
+        },
+        {
+          "name": "Beth Montelone",
+          "emailed": "2026-12-07",
           "received": null
         }
       ],

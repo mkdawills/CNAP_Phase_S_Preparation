@@ -62,9 +62,12 @@ def main(path):
                 plan_order[key] = [clean(n).lower() for n in r[1:] if n]
 
     found = {k: {"reviewers": [], "notes": []} for k in blocks}
+    # Reviewer names sit in the column just before the first component block
+    # (column A in the first layout; column B once a marker column was added in front).
+    name_col = min(b["col"] for b in blocks.values()) - 1
     start = rows.index(header) + 1
     for r in rows[start:]:
-        person = clean(r[0]) if r[0] else ""
+        person = clean(r[name_col]) if r[name_col] else ""
         if not person:
             continue
         for key, b in blocks.items():
