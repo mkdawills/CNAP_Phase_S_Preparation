@@ -46,6 +46,20 @@ details.acc.deep-hit,.up-item.deep-hit{scroll-margin-top:90px}
 .st-box .st-h{font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#512888}
 .st-ctl{display:flex;flex-direction:column;gap:6px}
 .st-ctl .st-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.st-ctl .st-row>*{min-width:0}
+.st-ctl select.st-sel{max-width:100%;text-overflow:ellipsis}
+.up-item .st-ctl select.st-sel{width:100%}
+/* Each status box is tinted like its status label, so a list reads at a glance. */
+.st-ctl select.st-sel option{background:#fff;color:#1F1B2B}
+.st-ctl select.st-sel.s0{background:#fff;color:#6B6579;border-style:dashed}
+.st-ctl select.st-sel.s1{background:#EEECF2;color:#4A4458;border-color:#CFCAD8}
+.st-ctl select.st-sel.s2{background:#EDE6F7;color:#512888;border-color:#C9B8E3}
+.st-ctl select.st-sel.sp{background:#DDF1EC;color:#1F6B5E;border-color:#A9D8CC}
+.st-ctl select.st-sel.s3{background:#FFF1CF;color:#7A5A00;border-color:#E9CF8A}
+.st-ctl select.st-sel.s7{background:#E5E2F8;color:#3B3486;border-color:#BDB7E8}
+.st-ctl select.st-sel.s4{background:#E3EEF9;color:#2B5C8F;border-color:#AFCAE6}
+.st-ctl select.st-sel.s5{background:#512888;color:#fff;border-color:#512888}
+.st-ctl select.st-sel.s5:disabled{opacity:1}
 .st-ctl .st-lab{font-size:13.5px;font-weight:600;color:#4A4458}
 .st-msg{font-size:12.5px;color:#6B6579}
 .st-msg.ok{color:#2F6B3F}.st-msg.bad{color:#A1262C}
@@ -114,13 +128,16 @@ details.acc.deep-hit,.up-item.deep-hit{scroll-margin-top:90px}
     const info = (r.progress === PASSED && r.passedTo ? '<p class="st-info">Passed to <b>' + esc(r.passedTo) + '</b></p>' : '') +
       (r.note ? '<p class="st-info">Note: ' + esc(r.note) + '</p>' : '');
     return '<div class="st-ctl" data-id="' + esc(r.id) + '"><div class="st-row">' + (label ? '<span class="st-lab">' + esc(label) + '</span>' : '') +
-      '<select class="st-sel" aria-label="Progress for ' + esc(r.assignment) + '"' + (lockFinal && r.progress === 'Finalized' ? ' disabled' : '') + '>' + opts + '</select></div>' +
+      '<select class="st-sel ' + pillClass(r.progress) + '" aria-label="Progress for ' + esc(r.assignment) + '"' + (lockFinal && r.progress === 'Finalized' ? ' disabled' : '') + '>' + opts + '</select></div>' +
       '<div class="st-pass" hidden><label>Pass to <select class="st-who"><option value="" disabled' + (r.passedTo ? '' : ' selected') + '>Choose a teammate</option>' + people + '</select></label>' +
       '<textarea class="st-note" maxlength="1000" placeholder="Optional note, e.g. &ldquo;I need help with section B&rdquo; or &ldquo;See my reviewer comments.&rdquo;">' + esc(r.note || '') + '</textarea>' +
       '<div class="st-btns"><button type="button" class="st-go">Pass it</button><button type="button" class="st-cancel">Cancel</button></div>' +
       '<p class="st-hint">They&rsquo;ll get an email. Keep notes brief: anyone with the hub&rsquo;s address can read them.</p></div>' +
       info + '<span class="st-msg" aria-live="polite"></span></div>';
   };
+
+  // Recolor a status box to match what it shows (the pass choices count as passed).
+  const tint = (sel) => { const v = sel.value === REPASS ? PASSED : sel.value; sel.className = 'st-sel ' + pillClass(v); };
 
   // Saving, shared by every control on the page.
   const save = (ctl, progress, passedTo, note) => {
@@ -138,13 +155,14 @@ details.acc.deep-hit,.up-item.deep-hit{scroll-margin-top:90px}
       });
     }).catch((err) => {
       ctl.querySelectorAll('select,button,textarea').forEach((el) => { el.disabled = false; });
-      ctl.querySelector('.st-sel').value = r.progress || '';
+      ctl.querySelector('.st-sel').value = r.progress || ''; tint(ctl.querySelector('.st-sel'));
       msg.className = 'st-msg bad'; msg.textContent = 'Not saved: ' + err.message;
     });
   };
   document.addEventListener('change', (e) => {
     const sel = e.target.closest && e.target.closest('.st-sel'); if (!sel || !data) return;
     const ctl = sel.closest('.st-ctl'), form = ctl.querySelector('.st-pass');
+    tint(sel);
     if (sel.value === PASSED || sel.value === REPASS) { form.hidden = false; ctl.querySelector('.st-who').focus(); return; }
     form.hidden = true;
     save(ctl, sel.value);
@@ -153,7 +171,7 @@ details.acc.deep-hit,.up-item.deep-hit{scroll-margin-top:90px}
     const go = e.target.closest && e.target.closest('.st-go'), cancel = e.target.closest && e.target.closest('.st-cancel');
     if (!go && !cancel) return;
     const ctl = (go || cancel).closest('.st-ctl'), r = byId[ctl.dataset.id];
-    if (cancel) { ctl.querySelector('.st-pass').hidden = true; ctl.querySelector('.st-sel').value = r.progress || ''; return; }
+    if (cancel) { ctl.querySelector('.st-pass').hidden = true; ctl.querySelector('.st-sel').value = r.progress || ''; tint(ctl.querySelector('.st-sel')); return; }
     const who = ctl.querySelector('.st-who').value, msg = ctl.querySelector('.st-msg');
     if (!who) { msg.className = 'st-msg bad'; msg.textContent = 'Choose who to pass it to.'; return; }
     save(ctl, PASSED, who, ctl.querySelector('.st-note').value);
