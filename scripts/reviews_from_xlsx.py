@@ -94,6 +94,11 @@ def main(path):
         f = found.get(comp["key"])
         if f is None:
             continue
+        # Keep a hand-entered "partial" note (some documents back) until the review is fully back.
+        partial = {x["name"]: x["partial"] for x in comp.get("reviewers", []) if x.get("partial")}
+        for x in f["reviewers"]:
+            if not x["received"] and x["name"] in partial:
+                x["partial"] = partial[x["name"]]
         comp["reviewers"] = sorted(f["reviewers"], key=lambda x: rank(comp["key"], x["name"]))
         comp["notes"] = f["notes"]
     today = datetime.date.today()

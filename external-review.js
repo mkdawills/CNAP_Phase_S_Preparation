@@ -56,6 +56,7 @@
 .er-revs .who{display:flex;align-items:center;gap:8px;min-width:0}
 .er-revs .st{font-size:12.5px;color:#6B6579;white-space:nowrap}
 .er-revs .st.rc{color:#512888;font-weight:700}
+.er-revs .st.pt{color:#512888;white-space:normal;text-align:right}
 .er-next{background:#F6F3FB;border:1px solid #E6DDF4;border-radius:6px;padding:10px 12px;font-size:14px;color:#4A4458}
 .er-next b{color:#1F1B2B}
 .er-docs h4{font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#512888;margin:0 0 6px}
@@ -96,8 +97,8 @@
         const badge = n && r === n ? ['b3', 'All reviews back'] : r ? ['b2', 'Reviews coming in'] : e ? ['b1', 'With reviewers'] : ['b0', 'Not yet sent'];
         const segs = c.reviewers.map((x) => '<i class="' + (x.received ? 'rc' : x.emailed ? 'em' : '') + '"></i>').join('');
         const revs = c.reviewers.map((x, i) => '<li><span class="who"><i class="dot ' + (x.received ? 'rc' : x.emailed ? 'em' : 'pl') + '"></i>' +
-          esc(data.showNames ? x.name : 'Reviewer ' + (i + 1)) + '</span><span class="st' + (x.received ? ' rc' : '') + '">' +
-          (x.received ? 'Review back ' + esc(fmt(x.received)) : x.emailed ? 'Sent ' + esc(fmt(x.emailed)) : 'Not yet sent') + '</span></li>').join('');
+          esc(data.showNames ? x.name : 'Reviewer ' + (i + 1)) + '</span><span class="st' + (x.received ? ' rc' : x.partial ? ' pt' : '') + '">' +
+          (x.received ? 'Review back ' + esc(fmt(x.received)) : x.partial ? 'Partly back: ' + esc(x.partial) : x.emailed ? 'Sent ' + esc(fmt(x.emailed)) : 'Not yet sent') + '</span></li>').join('');
         // Live document statuses; a multi-part document shows its least advanced part.
         const byId = rows ? Object.fromEntries(rows.map((x) => [String(x.id), x])) : {};
         const statusOf = (ids) => {
